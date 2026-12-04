@@ -12,12 +12,12 @@ Sirve para aplicar el método de "ideas ganadoras" (`ideas-ganadoras.md`) con da
 
 ---
 
-## 1. Herramientas (las instala `/guion-viral:configurar`)
+## 1. Herramientas (las instala `/guion-configurar`)
 - Python del análisis: entorno aparte en `~/.claude/tools/video-analisis` (en Windows `Scripts\python.exe`; en macOS y Linux `bin/python`), con faster-whisper, scenedetect, opencv, librosa y shazamio.
 - Script: `scripts/analizar_video.py`, dentro de la carpeta de esta skill (usa su ruta absoluta al ejecutarlo).
 - yt-dlp, ffmpeg y ffprobe en el PATH (en Windows, winget los deja en `%LOCALAPPDATA%\Microsoft\WinGet\Links\`; el script los encuentra solo).
 
-Si algo falta, no improvises: ejecuta `/guion-viral:configurar`.
+Si algo falta, no improvises: ejecuta `/guion-configurar`.
 
 ## Leyes del estudio (no se negocian)
 - **Mínimo 20 videos analizados por nicho, de al menos 4 creadores distintos.** Si no hay suficientes que cumplan el filtro, dilo y relaja primero el filtro de antigüedad, no el de cantidad.

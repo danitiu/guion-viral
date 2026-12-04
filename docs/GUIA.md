@@ -1,40 +1,40 @@
-# Guía del plugin guion-viral
+# Guía de guion-viral
 
-Esta guía explica qué hace cada pieza del plugin: las skills, los conectores (MCP) y los comandos. También explica cómo trabajan juntas.
+Esta guía explica qué hace cada pieza del paquete: las skills, los conectores (MCP) y los comandos. También explica cómo trabajan juntas.
 
 ---
 
 ## 1. Cómo funciona todo junto
 
 ```
- /configurar ──► herramientas instaladas + marca/perfil.md
+ /guion-configurar ──► herramientas instaladas + marca/perfil.md
       │
       ▼
- /estudio-mercado ──► estudios/<nicho>-<fecha>/estudio.md
+ /guion-estudio-mercado ──► estudios/<nicho>-<fecha>/estudio.md
       │                 (patrones, huecos, oportunidad de la semana, ideas)
       ▼
- /ideas · /estrategia ──► qué video toca y cuándo
+ /guion-ideas · /guion-estrategia ──► qué video toca y cuándo
       │
       ▼
- /guion  (o por partes: /formato → /gancho → /remate → /desarrollo → /cta)
+ /guion-completo  (o por partes: /guion-formato → /guion-gancho → /guion-remate → /guion-desarrollo → /guion-cta)
       │
       ▼
- /igiis + /verificar ──► guion revisado, con datos comprobados
+ /guion-igiis + /guion-verificar ──► guion revisado, con datos comprobados
       │
       ▼
- aprobado ──► /copys ──► 3 descripciones para el post
+ aprobado ──► /guion-copys ──► 3 descripciones para el post
 ```
 
-**La idea clave.** El plugin trae el **método**, que es igual para todos. Lo de **cada creador** vive en su propio proyecto, en la carpeta `marca/`. Así el plugin se actualiza sin borrar nada tuyo, y el mismo plugin sirve para cualquier nicho.
+**La idea clave.** El paquete trae el **método**, que es igual para todos. Lo de **cada creador** vive en su propio proyecto, en la carpeta `marca/`. Así el paquete se actualiza sin borrar nada tuyo, y el mismo paquete sirve para cualquier nicho.
 
 | Carpeta en tu proyecto | Qué guarda | Quién la crea |
 |---|---|---|
-| `marca/perfil.md` | Nicho, oferta, público (dolores, miedos, deseos, objeciones), país, forma de hablar, cuentas y videos propios | `/configurar` |
+| `marca/perfil.md` | Nicho, oferta, público (dolores, miedos, deseos, objeciones), país, forma de hablar, cuentas y videos propios | `/guion-configurar` |
 | `marca/matriz-fundamental.md` | Las ideas clave de tu marca, que guían el ángulo de los guiones sin repetirse como eslogan | Tú |
 | `marca/guiones-propios.md` | Tus guiones. Si existe, Claude imita tu voz en vez de la de los ejemplos | Tú |
 | `marca/copys.md` | Tus mejores descripciones de posts, para imitar su estructura | Tú |
-| `estudios/` | Un informe por estudio de mercado | `/estudio-mercado` |
-| `guiones/` | Un archivo por guion, con sus copys al final | `/guion` |
+| `estudios/` | Un informe por estudio de mercado | `/guion-estudio-mercado` |
+| `guiones/` | Un archivo por guion, con sus copys al final | `/guion-completo` |
 
 ---
 
@@ -96,50 +96,53 @@ Al final propone correcciones y da un veredicto: publicar tal cual, con cambios 
 
 ## 3. Conectores (MCP) y herramientas externas
 
-Un MCP es un conector que le da a Claude acceso a un servicio externo. El plugin **no trae conectores con claves**, porque cada uno depende de la cuenta de cada usuario y nadie debería compartir las suyas. El plugin sabe usar los que tengas conectados y `/configurar` te dice cuáles te faltan.
+Un MCP es un conector que le da a Claude acceso a un servicio externo. El paquete **no trae conectores con claves**, porque cada uno depende de la cuenta de cada usuario y nadie debería compartir las suyas. Las skills saben usar los que tengas conectados y `/guion-configurar` te dice cuáles te faltan.
 
-| Conector o herramienta | Para qué lo usa el plugin | ¿Obligatorio? | Cómo se activa |
+| Conector o herramienta | Para qué se usa | ¿Obligatorio? | Cómo se activa |
 |---|---|---|---|
 | **Búsqueda web** | Verificar datos y buscar noticias del nicho | Sí | Viene con Claude Code |
 | **Navegador integrado** (app de escritorio) o **Claude in Chrome** (extensión) | Buscar videos en TikTok e Instagram con tu sesión y leer vistas y fechas | Recomendado | El integrado viene con la app de escritorio. Chrome se instala desde la Chrome Web Store. Tú inicias sesión, nunca Claude |
 | **vidIQ** | Tendencias y videos *outlier* en YouTube, TikTok e Instagram | Opcional | claude.ai → Configuración → Conectores |
-| **yt-dlp** | Descargar los videos que se van a analizar y listar Shorts por palabra clave | Sí, para el estudio | Lo instala `/configurar` |
-| **ffmpeg** | Sacar fotogramas y audio | Sí, para el estudio | Lo instala `/configurar` |
-| **Python + librerías** (faster-whisper, scenedetect, opencv, librosa, shazamio) | Transcribir, detectar escenas, medir ritmo y reconocer canciones | Sí, para el estudio | Lo instala `/configurar` en `~/.claude/tools/video-analisis` |
+| **yt-dlp** | Descargar los videos que se van a analizar y listar Shorts por palabra clave | Sí, para el estudio | Lo instala el instalador |
+| **ffmpeg** | Sacar fotogramas y audio | Sí, para el estudio | Lo instala el instalador |
+| **Python + librerías** (faster-whisper, scenedetect, opencv, librosa, shazamio) | Transcribir, detectar escenas, medir ritmo y reconocer canciones | Sí, para el estudio | Lo instala el instalador en `~/.claude/tools/video-analisis` |
 
-**No incluidos.** El sistema original también tiene un panel de control con base de datos, conexión a Instagram para los mensajes directos, Google Calendar y un setter de ventas. No vienen en el plugin porque son cuentas y datos privados de su dueño.
+**No incluidos.** El sistema original también tiene un panel de control con base de datos, conexión a Instagram para los mensajes directos, Google Calendar y un setter de ventas. No vienen en el paquete porque son cuentas y datos privados de su dueño.
 
 ---
 
 ## 4. Comandos
 
-Todos se escriben con el prefijo `/guion-viral:`. Lo que pongas después del comando es la entrada.
+Lo que escribas después del comando es la entrada.
 
 | Comando | Qué hace | Ejemplo |
 |---|---|---|
-| `configurar` | Instala las herramientas de análisis, revisa los conectores y crea tu perfil de marca. Se usa una vez, al empezar | `/guion-viral:configurar` |
-| `estudio-mercado` | Busca al menos 20 videos ganadores de 4 creadores o más (más de 400 mil vistas y menos de 3 meses). Los analiza y entrega patrones, huecos, la oportunidad de los últimos 3 días y de 3 a 5 ideas. Borra los videos al terminar | `/guion-viral:estudio-mercado nicho fitness, "bajar barriga"` |
-| `ideas` | De 5 a 10 ideas de video con su símbolo ganador, dolor y gancho tentativo, a partir de tus estudios | `/guion-viral:ideas para la semana` |
-| `estrategia` | Pilares y calendario semanal con objetivo y gancho por día | `/guion-viral:estrategia semana del 8 de diciembre` |
-| `guion` | Guion completo: formato, gancho, remate, desarrollo, conclusión, CTA, I.G.I.I.S y datos verificados. Lo guarda en `guiones/` | `/guion-viral:guion por qué tu nevera gasta más luz de lo que crees` |
-| `formato` | Recomienda el formato o la combinación y cómo grabarlo | `/guion-viral:formato video de 3 errores al invertir` |
-| `gancho` | Ganchos del tipo que pidas, o 3 de tipos distintos, con uno recomendado | `/guion-viral:gancho 10 contraintuitivos sobre dormir mejor` |
-| `remate` | 3 remates para tu gancho, con uno recomendado | `/guion-viral:remate "Dejé de ir al gimnasio y bajé 8 kilos"` |
-| `desarrollo` | La mitad del video: contexto, 2 o 3 puntos clave y micro enganches | `/guion-viral:desarrollo storytelling para este gancho: …` |
-| `cta` | 2 llamados a la acción (seguimiento y lead magnet) con intriga y razón | `/guion-viral:cta lead magnet con la palabra GUIA` |
-| `igiis` | Califica cada letra de I.G.I.I.S, señala lo que falla y entrega la versión corregida | `/guion-viral:igiis guiones/mi-guion.md` |
-| `verificar` | Informe de verificación de datos con fuentes y veredicto | `/guion-viral:verificar guiones/mi-guion.md` |
-| `copys` | 3 descripciones para el post (compartir, pregunta y conversión) y cuál usar | `/guion-viral:copys guiones/mi-guion.md` |
+| `/guion-configurar` | Instala las herramientas de análisis, revisa los conectores y crea tu perfil de marca. Se usa una vez, al empezar | `/guion-configurar` |
+| `/guion-estudio-mercado` | Busca al menos 20 videos ganadores de 4 creadores o más (más de 400 mil vistas y menos de 3 meses). Los analiza y entrega patrones, huecos, la oportunidad de los últimos 3 días y de 3 a 5 ideas. Borra los videos al terminar | `/guion-estudio-mercado nicho fitness, "bajar barriga"` |
+| `/guion-ideas` | De 5 a 10 ideas de video con su símbolo ganador, dolor y gancho tentativo, a partir de tus estudios | `/guion-ideas para la semana` |
+| `/guion-estrategia` | Pilares y calendario semanal con objetivo y gancho por día | `/guion-estrategia semana del 8 de diciembre` |
+| `/guion-completo` | Guion completo: formato, gancho, remate, desarrollo, conclusión, CTA, I.G.I.I.S y datos verificados. Lo guarda en `guiones/` | `/guion-completo por qué tu nevera gasta más luz de lo que crees` |
+| `/guion-formato` | Recomienda el formato o la combinación y cómo grabarlo | `/guion-formato video de 3 errores al invertir` |
+| `/guion-gancho` | Ganchos del tipo que pidas, o 3 de tipos distintos, con uno recomendado | `/guion-gancho 10 contraintuitivos sobre dormir mejor` |
+| `/guion-remate` | 3 remates para tu gancho, con uno recomendado | `/guion-remate "Dejé de ir al gimnasio y bajé 8 kilos"` |
+| `/guion-desarrollo` | La mitad del video: contexto, 2 o 3 puntos clave y micro enganches | `/guion-desarrollo storytelling para este gancho: …` |
+| `/guion-cta` | 2 llamados a la acción (seguimiento y lead magnet) con intriga y razón | `/guion-cta lead magnet con la palabra GUIA` |
+| `/guion-igiis` | Califica cada letra de I.G.I.I.S, señala lo que falla y entrega la versión corregida | `/guion-igiis guiones/mi-guion.md` |
+| `/guion-verificar` | Informe de verificación de datos con fuentes y veredicto | `/guion-verificar guiones/mi-guion.md` |
+| `/guion-copys` | 3 descripciones para el post (compartir, pregunta y conversión) y cuál usar | `/guion-copys guiones/mi-guion.md` |
 
 ---
 
 ## 5. Preguntas frecuentes
 
+**¿Cómo se instala?**
+Escribe en Claude Code: `instala https://github.com/danitiu/guion-viral`. Claude ejecuta el instalador, que deja las skills en `~/.claude/skills`, los comandos en `~/.claude/commands` y las herramientas de video en `~/.claude/tools/video-analisis`. Para actualizar, se escribe lo mismo otra vez.
+
 **¿Puedo cambiar el método?**
-Sí, en tu copia. Los archivos del plugin quedan en tu computador y puedes editarlos. Al actualizar el plugin se reemplazan con la versión oficial y pierdes esos cambios. Si quieres adaptar el método a tu nicho sin perder nada, hazlo en tu carpeta `marca/`. La versión oficial del repositorio solo la cambia su autor.
+Sí, en tu copia. Los archivos instalados quedan en tu computador y puedes editarlos. Al actualizar se reemplazan con la versión oficial; la tuya queda guardada en `~/.claude/respaldos/`. Si quieres adaptar el método a tu nicho sin perder nada, hazlo en tu carpeta `marca/`. La versión oficial del repositorio solo la cambia su autor.
 
 **¿Funciona en Mac y Linux?**
-Sí. `/configurar` usa Homebrew en Mac y apt en Linux. En Windows usa winget.
+Sí. El instalador usa Homebrew en Mac y apt en Linux. En Windows usa winget.
 
 **¿Descarga videos de otros?**
 Solo para analizarlos, y los borra al terminar. Quedan solo los datos del análisis. No vuelvas a publicar contenido ajeno.

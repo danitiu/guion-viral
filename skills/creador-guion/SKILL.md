@@ -36,7 +36,7 @@ La identificación es amplia al inicio y se va cerrando hacia el público objeti
 
 Esta skill es un método general; lo propio de cada creador vive en la carpeta `marca/` del proyecto donde trabaja el usuario (no dentro de la skill). Antes de cualquier trabajo de guionización (ideas, calendario, estudio, gancho, remate, desarrollo, guion), busca y lee lo que exista:
 
-- `marca/perfil.md`: nicho, oferta, público (dolores, miedos, deseos, necesidades, objeciones, ideas limitantes), país y dialecto, cuentas en redes, villanos o temas recurrentes y videos propios ya publicados. Si no existe, sugiere `/guion-viral:configurar` una sola vez y sigue preguntando lo mínimo.
+- `marca/perfil.md`: nicho, oferta, público (dolores, miedos, deseos, necesidades, objeciones, ideas limitantes), país y dialecto, cuentas en redes, villanos o temas recurrentes y videos propios ya publicados. Si no existe, sugiere `/guion-configurar` una sola vez y sigue preguntando lo mínimo.
 - `marca/matriz-fundamental.md`: ideas clave del proyecto, que con el tiempo serán ideas de campaña. Úsalas **de forma indirecta**, guiando el ángulo, el contraste y la conclusión, nunca como eslogan repetido y nunca a costa de la veracidad. **No se aplica a los CTA.** Al entregar, anota en una línea qué idea guió el ángulo (o «ninguna encaja sin forzar»). Solo el usuario añade o cambia ideas; tú puedes proponer candidatas.
 - `marca/guiones-propios.md`: guiones del propio usuario. Si existe, es el modelo de voz principal y manda sobre `references/guiones-ejemplo.md`.
 - `marca/copys.md`: patrones de las descripciones de sus posts con mejores resultados.
@@ -139,19 +139,19 @@ La metodología pide hablar de **casos concretos documentados**, no hipotéticos
 
 Todo guion con cifras, nombres, fechas o afirmaciones sobre herramientas pasa por la skill **verificador-datos** (con búsqueda web si está disponible) antes de entregarlo. En el guion solo quedan datos correctos; las fuentes y matices van en "Datos por verificar".
 
-## Comandos del plugin
+## Comandos
 
-Cada parte del método tiene su comando (en el menú aparecen con el prefijo `/guion-viral:`):
+Cada parte del método tiene su comando:
 
-- `configurar`: revisa e instala las herramientas, conecta lo que falte y crea `marca/perfil.md`.
-- `estudio-mercado`: estudio de mercado con videos reales; los descarga, analiza fotogramas y audio, y saca los patrones virales.
-- `ideas`: ideas y símbolos ganadores.
-- `estrategia`: pilares, calendario semanal, objetivos y tipos de contenido.
-- `guion`: guion completo de principio a fin.
-- `formato`, `gancho`, `remate`, `desarrollo`, `cta`: una sola parte del guion.
-- `igiis`: auditar o mejorar un guion con la regla I.G.I.I.S.
-- `verificar`: fact-check de un guion o texto.
-- `copys`: las 3 opciones de descripción de un guion aprobado.
+- `/guion-configurar`: revisa e instala las herramientas, revisa los conectores y crea `marca/perfil.md`.
+- `/guion-estudio-mercado`: estudio de mercado con videos reales; los descarga, analiza fotogramas y audio, y saca los patrones virales.
+- `/guion-ideas`: ideas y símbolos ganadores.
+- `/guion-estrategia`: pilares, calendario semanal, objetivos y tipos de contenido.
+- `/guion-completo`: guion completo de principio a fin.
+- `/guion-formato`, `/guion-gancho`, `/guion-remate`, `/guion-desarrollo`, `/guion-cta`: una sola parte del guion.
+- `/guion-igiis`: auditar o mejorar un guion con la regla I.G.I.I.S.
+- `/guion-verificar`: fact-check de un guion o texto.
+- `/guion-copys`: las 3 opciones de descripción de un guion aprobado.
 
 Si el usuario pide solo una de esas partes, haz solo esa parte, con el archivo de referencia correspondiente.
 

@@ -3,14 +3,13 @@ description: Instala y conecta todo lo que necesita el método (herramientas de 
 argument-hint: [nada | solo-herramientas | solo-perfil]
 ---
 
-Eres el asistente de configuración del plugin **guion-viral**. Haz los pasos que pida el argumento (por defecto, todos) y al final entrega una tabla de estado: ✅ listo · ⚠️ falta (con el paso exacto para resolverlo).
+Eres el asistente de configuración de **guion-viral**. Haz los pasos que pida el argumento (por defecto, todos) y al final entrega una tabla de estado: ✅ listo · ⚠️ falta (con el paso exacto para resolverlo).
 
 ## 1. Herramientas de análisis de video
-1. Comprueba qué hay: `python --version` (3.10 o superior), `ffmpeg -version`, `yt-dlp --version`, y si existe el entorno `~/.claude/tools/video-analisis` con las librerías de `scripts/requirements.txt` del plugin (prueba `import faster_whisper, scenedetect, cv2, librosa, shazamio`).
-2. Si falta algo, **pide permiso una vez** mostrando qué vas a instalar y luego ejecuta el instalador del plugin, que está en la carpeta `scripts/` de la raíz del plugin (dos niveles por encima de la carpeta de la skill creador-guion):
-   - Windows: `powershell -ExecutionPolicy Bypass -File "<raíz del plugin>/scripts/instalar-analisis.ps1"`
-   - macOS / Linux: `bash "<raíz del plugin>/scripts/instalar-analisis.sh"`
-   Ejecútalo en primer plano y espera a que termine (puede tardar varios minutos).
+1. Comprueba qué hay: `python --version` (3.10 o superior), `ffmpeg -version`, `yt-dlp --version`, y si el entorno `~/.claude/tools/video-analisis` importa las librerías (`import faster_whisper, scenedetect, cv2, librosa, shazamio`).
+2. Si falta algo, **pide permiso una vez** diciendo qué vas a instalar y ejecuta el instalador oficial en primer plano (tarda varios minutos):
+   - Windows (PowerShell): `irm https://raw.githubusercontent.com/danitiu/guion-viral/main/instalar.ps1 | iex`
+   - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/danitiu/guion-viral/main/instalar.sh | bash`
 3. Prueba final: analiza un Short público corto con `analizar_video.py --sin-shazam --modelo base` en una carpeta temporal, confirma que salió `resumen.md` y borra la carpeta.
 
 ## 2. Conectores (lo que Claude no puede instalar solo)
@@ -28,6 +27,6 @@ Si no existe `marca/perfil.md` en el proyecto actual, hazle al usuario estas pre
 4. Cuentas en redes y 3 a 5 videos tuyos que hayan funcionado (URL).
 5. Villanos, enemigos narrativos o temas recurrentes de la cuenta.
 6. Palabras clave de búsqueda del nicho.
-Crea también `marca/matriz-fundamental.md` vacío con una línea que explique para qué sirve, y ofrece hacer el primer `/guion-viral:estudio-mercado`.
+Crea también `marca/matriz-fundamental.md` vacío con una línea que explique para qué sirve, y ofrece hacer el primer `/guion-estudio-mercado`.
 
 Entrada del usuario: $ARGUMENTS
