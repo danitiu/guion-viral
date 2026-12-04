@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+estudios/
+marca/
+guiones/
+*.mp4
+*.wav

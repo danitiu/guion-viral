@@ -1,0 +1,8 @@
+{
+  "name": "guion-viral",
+  "version": "1.0.0",
+  "description": "Estudio de mercado en redes y guiones virales que venden: analiza videos ganadores fotograma a fotograma y su audio, saca patrones y escribe guiones con gancho, remate, desarrollo, CTA, auditoría I.G.I.I.S y datos verificados.",
+  "author": { "name": "crecer.con.dani" },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["guiones", "reels", "tiktok", "shorts", "estudio de mercado", "contenido", "marketing"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "crecer-con-dani",
+  "owner": { "name": "crecer.con.dani" },
+  "plugins": [
+    {
+      "name": "guion-viral",
+      "source": "./",
+      "description": "Estudio de mercado en redes + guiones virales que venden, con el método I.G.I.I.S.",
+      "version": "1.0.0"
+    }
+  ]
+}
